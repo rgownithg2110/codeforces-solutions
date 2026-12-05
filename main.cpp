@@ -11,27 +11,28 @@ using vl = vector<long long>;
 
 void solve(){
 
-    ll n, x;
-    cin >> n >> x;
-
-    vl a(n);
-    for (auto& y : a){
-        cin >> y;
+    ll n, k, b, s;
+    cin >> n >> k >> b >> s;
+ 
+    if(s < (k * b) || s > ((k * b) + ((k - 1) * n))){
+        cout << "-1\n";
+        return;
     }
-
-    ll ans = 0;
-    ll a_min = a[0], a_max = a[0];
-    for (ll i = 1; i < n; i++){
-        if(a[i] > a_max) a_max = a[i];
-        if(a[i] < a_min) a_min = a[i];
-        if(a_max - a_min > (2 * x)){
-            ans++;
-
-            a_min = a_max = a[i];
-        }
+ 
+    vl a(n, 0);
+    a[0] = b * k;
+    s -= b * k;
+    for (ll i = 0; i < n; i++){
+        ll p = min(k - 1, s);
+        a[i] += p;
+        s -= p;
     }
-
-    cout << ans << "\n";
+ 
+    for (ll i = 0 ; i < n; i++){
+        cout << a[i] << " ";
+    }
+ 
+    cout << "\n";
 }  
 
 int main()
@@ -48,4 +49,4 @@ int main()
 
     return 0;
 }
-//1704B
+//1715B
