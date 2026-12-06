@@ -11,28 +11,23 @@ using vl = vector<long long>;
 
 void solve(){
 
-    ll n, k, b, s;
-    cin >> n >> k >> b >> s;
- 
-    if(s < (k * b) || s > ((k * b) + ((k - 1) * n))){
-        cout << "-1\n";
-        return;
+    ll n;
+    cin >> n;
+
+    string s;
+    cin >> s;
+
+    ll cnt = 0;
+    for(ll i = 0; i < n; i++){
+        if(s[i] == s[0]){
+            cnt++;
+        }
+        else{
+            break;
+        }
     }
- 
-    vl a(n, 0);
-    a[0] = b * k;
-    s -= b * k;
-    for (ll i = 0; i < n; i++){
-        ll p = min(k - 1, s);
-        a[i] += p;
-        s -= p;
-    }
- 
-    for (ll i = 0 ; i < n; i++){
-        cout << a[i] << " ";
-    }
- 
-    cout << "\n";
+
+    cout << cnt << "\n";
 }  
 
 int main()
@@ -49,4 +44,4 @@ int main()
 
     return 0;
 }
-//1715B
+//2294A
