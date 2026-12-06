@@ -11,15 +11,47 @@ using vl = vector<long long>;
 
 void solve(){
 
-    ll x, k;
-    cin >> x >> k;
+    int n;
+    cin >> n;
 
-    if(x < ((2 * (k / 2)) + (k - (k / 2))) || x > ((2 * (k / 2)) + (3 * (k - (k / 2))))){
-        cout << "NO\n";
+    vl a(n);
+    ll sum = 0;
+    for (ll i = 0 ; i < n ; i++){
+        cin >> a[i];
+
+        sum += a[i];
     }
-    else{
-        cout << "YES\n";
+
+    vl suf(n + 1, 0);
+    for (ll i = n - 1; i >= 0; i--){
+        suf[i] = suf[i + 1] + a[i];
     }
+
+    map<ll, ll> f;
+    for (ll i = 2; i < n; i++){
+        f[suf[i]]++;
+    }
+    ll ans = 0, s = 0;
+    for (ll i = 0 ; i < n - 2; i++){
+        s += a[i];
+        if(s + 1 == 0){
+            if(sum + 1 == 0){
+                ans += (n - 2 - i);
+            }
+        }
+        else{
+            ll num = sum - s, den = s + 1;
+            if(num % den == 0){
+                ll k = num / den;
+                ans += f[k];
+            }
+        }
+        if(i < n - 2){
+            f[suf[i + 2]]--;
+        }
+    }
+
+    cout << ans << "\n";
 }  
 
 int main()
@@ -36,4 +68,4 @@ int main()
 
     return 0;
 }
-//2294B
+//2294C
