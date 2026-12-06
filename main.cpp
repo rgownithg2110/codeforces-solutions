@@ -11,23 +11,15 @@ using vl = vector<long long>;
 
 void solve(){
 
-    ll n;
-    cin >> n;
+    ll x, k;
+    cin >> x >> k;
 
-    string s;
-    cin >> s;
-
-    ll cnt = 0;
-    for(ll i = 0; i < n; i++){
-        if(s[i] == s[0]){
-            cnt++;
-        }
-        else{
-            break;
-        }
+    if(x < ((2 * (k / 2)) + (k - (k / 2))) || x > ((2 * (k / 2)) + (3 * (k - (k / 2))))){
+        cout << "NO\n";
     }
-
-    cout << cnt << "\n";
+    else{
+        cout << "YES\n";
+    }
 }  
 
 int main()
@@ -44,4 +36,4 @@ int main()
 
     return 0;
 }
-//2294A
+//2294B
